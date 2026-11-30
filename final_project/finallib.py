@@ -73,3 +73,30 @@ def empirical_error_rate(decisions, truth) -> float:
     if not np.isin(decisions, [0, 1]).all() or not np.isin(truth, [0, 1]).all():
         raise ValueError("decisions and truth must contain binary labels")
     return float(np.mean(decisions != truth))
+
+
+def roc_curve_from_scores(s0, s1) -> tuple[np.ndarray, np.ndarray, float]:
+    """Empirical ROC built by sweeping a threshold over the pooled scores.
+
+    s0 holds scores under H0 and s1 under H1; larger scores favor H1. For each
+    distinct pooled score t, H1 is declared when score >= t, so equal scores
+    are always decided together: tied values collapse to one threshold and a
+    tie between classes becomes a straight segment (half credit in the AUC).
+    The curve starts at (0, 0), where nothing is declared H1, and the lowest
+    threshold ends it at (1, 1), where everything is. Returns (pfa, pd, auc)
+    with arrays nondecreasing, and the AUC by trapezoidal integration.
+    """
+    scores0 = np.asarray(s0, dtype=float)
+    scores1 = np.asarray(s1, dtype=float)
+    for scores in (scores0, scores1):
+        if scores.ndim != 1 or not scores.size or not np.isfinite(scores).all():
+            raise ValueError("scores must be nonempty, finite, one-dimensional arrays")
+    sorted0, sorted1 = np.sort(scores0), np.sort(scores1)
+    thresholds = np.unique(np.concatenate([sorted0, sorted1]))[::-1]
+    # searchsorted(..., "left") counts scores strictly below t; the rest are >= t.
+    pfa = (sorted0.size - np.searchsorted(sorted0, thresholds, side="left")) / sorted0.size
+    pd = (sorted1.size - np.searchsorted(sorted1, thresholds, side="left")) / sorted1.size
+    pfa = np.concatenate(([0.0], pfa))
+    pd = np.concatenate(([0.0], pd))
+    auc = float(np.sum(np.diff(pfa) * (pd[1:] + pd[:-1]) / 2))
+    return pfa, pd, auc
