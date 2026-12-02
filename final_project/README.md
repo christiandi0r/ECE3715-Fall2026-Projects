@@ -19,15 +19,8 @@ Assignments are listed below; assigned work is not necessarily completed.
 | --- | --- |
 | Christian Ruelas | Part I Steps 1, 2, and 4; initial detector helpers and Part I integration. Steps 1, 2, and 4 completed. |
 | Arun Nambiar | Part I Steps 3 and 5: ROC/AUC, `roc_curve_from_scores`, parameter-estimation experiments, figures, and interpretations. Step 3 completed; Step 5 pending. |
-| Ibrahim Elsousi | Part II, Track A5: medical screening; `part2.ipynb`, model, derivation, simulations, figures, and limitations. Pending. |
+| Ibrahim Elsousi | Part II, Track A5: medical screening; `part2.ipynb`, model, derivation, simulations, figures, and limitations. Completed. |
 | Everyone | Write report sections for their own work; review the report and validate the integrated submission. |
-
-Christian retains Step 4 from the original proposed split. Arun should add his
-sections to `part1.ipynb` and coordinate edits to `finallib.py` with Christian.
-Ibrahim should build `part2.ipynb` and reuse the shared helpers where useful.
-Coordinate notebook changes before merging; avoid simultaneous edits to the
-same notebook. Each owner supplies their derivations, outputs, interpretations,
-and report-ready figures with captions.
 
 ## Files and running
 
