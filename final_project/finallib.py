@@ -100,3 +100,50 @@ def roc_curve_from_scores(s0, s1) -> tuple[np.ndarray, np.ndarray, float]:
     pd = np.concatenate(([0.0], pd))
     auc = float(np.sum(np.diff(pfa) * (pd[1:] + pd[:-1]) / 2))
     return pfa, pd, auc
+
+
+class SingularCovarianceError(ValueError):
+    """Raised when a pooled covariance estimate is rank deficient."""
+
+    def __init__(self, message, rank=None):
+        super().__init__(message)
+        self.rank = rank
+
+
+def pooled_gaussian_estimates(x0, x1, require_full_rank=True):
+    """Class means and pooled covariance from labeled training samples.
+
+    x0 and x1 have shapes (N0, d) and (N1, d) with N0, N1 >= 2. The pooled
+    covariance divides the summed within-class scatter by N0 + N1 - 2, the
+    unbiased estimate when the classes share a covariance. It has rank at
+    most min(N0 + N1 - 2, d). If the rank is below d and require_full_rank
+    is True, SingularCovarianceError is raised; nothing is regularized or
+    replaced by a pseudo-inverse. Returns (mu0_hat, mu1_hat, sigma_hat).
+    """
+    a, b = np.asarray(x0, dtype=float), np.asarray(x1, dtype=float)
+    if a.ndim != 2 or b.ndim != 2 or a.shape[1] != b.shape[1]:
+        raise ValueError("x0 and x1 must be 2-D arrays with the same number of columns")
+    if a.shape[0] < 2 or b.shape[0] < 2:
+        raise ValueError("each class needs at least two training samples")
+    if not (np.isfinite(a).all() and np.isfinite(b).all()):
+        raise ValueError("training samples must be finite")
+    mean0, mean1 = a.mean(axis=0), b.mean(axis=0)
+    c0, c1 = a - mean0, b - mean1
+    sigma = (c0.T @ c0 + c1.T @ c1) / (a.shape[0] + b.shape[0] - 2)
+    rank = int(np.linalg.matrix_rank(sigma))
+    if require_full_rank and rank < sigma.shape[0]:
+        raise SingularCovarianceError(
+            f"pooled covariance has rank {rank} < d = {sigma.shape[0]}; "
+            "need N0 + N1 - 2 >= d", rank=rank)
+    return mean0, mean1, sigma
+
+
+def linear_rule_error(w, threshold, mu0, mu1, S) -> float:
+    """Exact equal-prior error of 'decide H1 when w @ x > threshold'.
+
+    Under H_i, x ~ N(mu_i, S), so w @ x is Gaussian with variance w @ S @ w.
+    """
+    w, m0, m1 = (np.asarray(v, dtype=float) for v in (w, mu0, mu1))
+    spread = np.sqrt(w @ np.asarray(S, dtype=float) @ w)
+    return float(0.5 * (q_function((threshold - w @ m0) / spread)
+                        + q_function((w @ m1 - threshold) / spread)))

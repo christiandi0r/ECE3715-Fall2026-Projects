@@ -2,9 +2,10 @@
 
 ## Current status
 
-Part I Steps 1-4 are implemented in `part1.ipynb`, with derivations,
-Figures 1-4, analytic checks, and Monte Carlo verification using 1,000,000
-samples per class. Step 5, Part II, and the final report remain pending.
+Part I Steps 1-5 are implemented in `part1.ipynb`, with derivations,
+Figures 1-6, analytic checks, and Monte Carlo verification (1,000,000
+samples per class in Steps 2-4; 2,000 training draws per size in Step 5).
+The final report remains pending.
 
 **Part II selection: Track A5 - Medical screening.** Planned scope: a synthetic
 continuous biomarker model, ROC, positive predictive value versus disease
@@ -18,7 +19,7 @@ Assignments are listed below; assigned work is not necessarily completed.
 | Member | Current final-project responsibility |
 | --- | --- |
 | Christian Ruelas | Part I Steps 1, 2, and 4; initial detector helpers and Part I integration. Steps 1, 2, and 4 completed. |
-| Arun Nambiar | Part I Steps 3 and 5: ROC/AUC, `roc_curve_from_scores`, parameter-estimation experiments, figures, and interpretations. Step 3 completed; Step 5 pending. |
+| Arun Nambiar | Part I Steps 3 and 5: ROC/AUC, `roc_curve_from_scores`, parameter-estimation experiments, figures, and interpretations. Steps 3 and 5 completed. |
 | Ibrahim Elsousi | Part II, Track A5: medical screening; `part2.ipynb`, model, derivation, simulations, figures, and limitations. Completed. |
 | Everyone | Write report sections for their own work; review the report and validate the integrated submission. |
 
@@ -26,7 +27,9 @@ Assignments are listed below; assigned work is not necessarily completed.
 
 - `part1.ipynb`: current Part I notebook; restart kernel and run all cells.
 - `finallib.py`: Gaussian likelihood ratio, centered linear discriminant,
-  Q function, empirical error rate, and `roc_curve_from_scores` (Step 3).
+  Q function, empirical error rate, `roc_curve_from_scores` (Step 3),
+  `pooled_gaussian_estimates` and `linear_rule_error` (Step 5), and
+  `SingularCovarianceError`.
 - `figures/`: generated figures.
 - `results/`: generated numerical tables and runtime record.
 - `requirements.txt`: notebook dependencies, including `scikit-learn`, used in
@@ -68,22 +71,20 @@ equal-prior error estimate accounts for the separate fixed-size class samples.
 
 ## Remaining submission work
 
-- Arun: Part I Step 5.
 - Ibrahim: Part II notebook with explicit model, derivation, simulation verification,
   trial counts, standard errors, and specific limitations.
 - A separate 4-6 page `report.pdf`, including Track A5 in its abstract.
 - Everyone: finish contribution records, clean-kernel execution, and complete runtimes
   (Part I under 5 minutes; Part II under 15 minutes or cache as specified).
 
-Runtime for the implemented subset is recorded in `results/part1_runtime.json`;
-it does not establish the runtime of the future complete Part I notebook.
+Runtime of the complete Part I notebook is recorded in `results/part1_runtime.json`.
 
-## Validation of Steps 1-4
+## Validation of Steps 1-5
 
 All code cells executed in a fresh Jupyter kernel with saved outputs and
-no execution errors. Recorded subset runtime (Steps 1-4): **18.31 seconds**.
+no execution errors. Recorded runtime (Steps 1-5): **20.56 seconds** (limit 300).
 The current runtime and environment are recorded in `results/part1_runtime.json`.
-Figure 4 was visually inspected. The general log-likelihood ratio agrees with SciPy log
+Figures 4-6 were visually inspected. The general log-likelihood ratio agrees with SciPy log
 densities to within 1.8e-15 on the deterministic equal/unequal-covariance checks.
 
 | Detector | Analytic error | Monte Carlo error | Standard error |
@@ -155,5 +156,45 @@ including paired standard errors for the absolute increases in error rate.
 
 Arun's Step 3 content and shared-library implementation were preserved from
 GitHub commit `34a7f81ba7132adf57da7810df918e43a688acfe` during integration.
-Step 5 should be inserted before the final runtime cell; update its
-`completed_steps` list and remaining-work notes when Step 5 is finished.
+
+After Step 5 was added the notebook was rerun from a clean kernel: every Step 1-4
+number is unchanged, except timings and one 1e-14 floating-point value (the
+601 x 601 polynomial-vs-helper grid gap, 5.7e-14 above, 4.3e-14 on this rerun).
+
+### Step 5 (estimated parameters)
+
+Equal-covariance model of Steps 1-3. Each repetition draws N training samples
+per class, estimates the class means and a pooled covariance (divisor 2N - 2),
+builds the linear detector from the estimates, and scores it on one fixed test
+set of 100,000 per class (drawn once, independent of every training set).
+2,000 repetitions at every N (200 required). All draws use the one Part I
+generator, after Step 4's, so the earlier streams are unchanged.
+
+| N | mean test error | median | SD across reps | mean exact error | relative excess (exact) |
+| --- | --- | --- | --- | --- | --- |
+| 10 | 0.1770 | 0.1710 | 0.0207 | 0.1774 | 11.84% |
+| 20 | 0.1679 | 0.1643 | 0.0107 | 0.1684 | 6.13% |
+| 50 | 0.1618 | 0.1606 | 0.0042 | 0.1624 | 2.37% |
+| 100 | 0.1598 | 0.1592 | 0.0020 | 0.1604 | 1.13% |
+| 500 | 0.1583 | 0.1582 | 0.0005 | 0.1590 | 0.23% |
+| 2000 | 0.1580 | 0.1580 | 0.0002 | 0.1587 | 0.06% |
+
+The exact column is the closed-form error of each estimated detector under the
+true model; it has no test-set noise. The fixed test set scores the true Bayes
+rule at 0.15786 instead of 0.1586553 (-0.00080, 0.98 standard errors), so the
+test-set means at N >= 500 sit slightly under the Bayes line; the exact errors
+never do (minimum over all 12,000 detectors: 0.1586553). Exact means and
+relative excesses match the handout's table within 1.9 standard errors
+(including its rounding) at every N; the test-set means at N >= 500 are about
+0.0007 below it for the reason above. The smallest N within 0.5% of Bayes is
+**N = 500** (exact excess 0.23%; 1.13% at N = 100). Training-set error is below
+the Bayes error at every N (0.1374 at N = 10), the dishonest measurement.
+
+The test error at N = 10 is skewed right (skewness 2.70); the mean exceeds the median by 0.0060.
+
+In d = 10 with identity covariance, the pooled covariance is singular in
+1000/1000 draws for N <= 5 and 0/1000 for N >= 6, as predicted from
+2N - 2 >= d before the run. The code raises `SingularCovarianceError` (rank
+test) and the sweep counts the draw as a failure; there is no regularization or
+pseudo-inverse fallback. Figures: `figures/figure5_test_error_vs_N.png`,
+`figures/figure6_test_error_histogram_N10.png`. Tables: `results/step5_*.csv`.
