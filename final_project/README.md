@@ -2,8 +2,8 @@
 
 ## Current status
 
-Part I Steps 1-5 are implemented in `part1.ipynb`, with derivations,
-Figures 1-6, analytic checks, and Monte Carlo verification (1,000,000
+Part I Steps 1-5 and Bonus A-D are implemented in `part1.ipynb`, with derivations,
+Figures 1-10, analytic checks, and Monte Carlo verification (1,000,000
 samples per class in Steps 2-4; 2,000 training draws per size in Step 5).
 The final report remains pending.
 
@@ -198,3 +198,24 @@ In d = 10 with identity covariance, the pooled covariance is singular in
 test) and the sweep counts the draw as a failure; there is no regularization or
 pseudo-inverse fallback. Figures: `figures/figure5_test_error_vs_N.png`,
 `figures/figure6_test_error_histogram_N10.png`. Tables: `results/step5_*.csv`.
+
+
+## Bonus A-D (Part I)
+
+The handout credits **at most two** bonuses (up to 10 points). All four are implemented as separate,
+removable sections (cells tagged `bonusA` .. `bonusD`); keep the two you submit and delete the others.
+Suggested pair: **A** (Neyman-Pearson by brute force) and **D** (sequential test).
+All draws continue from `rng_part1` after Step 5, with no new generator. Deleting a bonus section does not
+change Steps 1-5, but it changes the random numbers (not the conclusions) of any bonus after it.
+Part I runtime with all four bonuses: about 30 s (limit 300 s). Tables are in `results/bonus*.csv`.
+
+| Bonus | Figure | Method | Trials | Key result |
+|---|---|---|---|---|
+| A | 7 | 8,000 random lines (exact coordinates) + 2,000 random conics (Monte Carlo) | 100,000 per class | No line above the ROC (smallest gap 1.1e-11); 37 conics drawn above by at most 0.0087 from noisy estimates (none significant under a conservative upper-limit test); median disagreement with the LR rule 0.0069 for rules within 0.01 of the curve vs 0.177 overall; Spearman 0.967 |
+| B | 8 | Means [0,0], [4,2], [1,5], shared covariance, equal priors; analytic confusion by quadrature, cross-checked with SciPy | 1,000,000 per class | Boundaries meet at (2, 3); Bayes error 0.180919 analytic vs 0.180519 +/- 0.000221; largest entry difference 1.95 SE |
+| C | 9 | Threshold ln(C_F/C_M); cost ratio 1:100 to 100:1 | 1,000,000 per class | 1:1 reproduces Step 2; at 100:1 P_FA 0.904, P_D 0.9995; at 1:100 P_FA 0.00048, P_D 0.096. MC risk differences up to 2.58 SE (two of five beyond 2, correlated rows) |
+| D | 10 | Wald SPRT, alpha = beta in {0.05, 0.01, 0.001}, delta^2 in {0.25 .. 4} | 40,000 per hypothesis per cell | Average samples are 0.34-0.50 of the fixed test at the achieved error and 0.38-0.84 at the target error; Wald's approximation underestimates by up to about 30% |
+
+Limits worth stating in the report: Bonus A is an illustration over a finite random family, not a proof; in Bonus C
+the fixed-cost model ignores that the cost of a false alarm grows with the false-alarm rate; in Bonus D the saving is in the
+average (the tail of N is long) and the test needs known delta and covariance.

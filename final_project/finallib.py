@@ -147,3 +147,110 @@ def linear_rule_error(w, threshold, mu0, mu1, S) -> float:
     spread = np.sqrt(w @ np.asarray(S, dtype=float) @ w)
     return float(0.5 * (q_function((threshold - w @ m0) / spread)
                         + q_function((w @ m1 - threshold) / spread)))
+
+
+def sprt_thresholds(alpha, beta):
+    """Wald's log-likelihood-ratio thresholds (lower, upper) for target error rates.
+
+    Stop and decide H1 when the running sum of log(f1/f0) reaches
+    upper = ln((1 - beta) / alpha); decide H0 when it reaches
+    lower = ln(beta / (1 - alpha)). Needs 0 < alpha, beta and alpha + beta < 1.
+    """
+    if not (0 < alpha < 1 and 0 < beta < 1 and alpha + beta < 1):
+        raise ValueError("need 0 < alpha, beta and alpha + beta < 1")
+    return float(np.log(beta / (1 - alpha))), float(np.log((1 - beta) / alpha))
+
+
+def simulate_sprt(rng, mu_true, mu0, mu1, S, lower, upper, n_trials, block=32, max_blocks=2000):
+    """Run n_trials independent sequential probability ratio tests.
+
+    Each trial draws i.i.d. observations from N(mu_true, S) one block at a time
+    and adds their log(f1/f0) (equal covariance S) until the sum reaches lower or
+    upper. The generator is supplied by the caller. Returns (n_samples, decided_h1).
+    """
+    if not lower < 0 < upper:
+        raise ValueError("need lower < 0 < upper")
+    llr = np.zeros(n_trials)
+    n_used = np.zeros(n_trials, dtype=np.int64)
+    decided_h1 = np.zeros(n_trials, dtype=bool)
+    pending = np.arange(n_trials)
+    for _ in range(max_blocks):
+        if pending.size == 0:
+            break
+        x = rng.multivariate_normal(mu_true, S, size=(pending.size, block))
+        cumulative = llr[pending, None] + np.cumsum(linear_discriminant(x, mu0, mu1, S), axis=1)
+        hit = (cumulative >= upper) | (cumulative <= lower)
+        stopped = hit.any(axis=1)
+        first = hit.argmax(axis=1)
+        done = pending[stopped]
+        n_used[done] += first[stopped] + 1
+        decided_h1[done] = cumulative[stopped, first[stopped]] >= upper
+        keep = ~stopped
+        llr[pending[keep]] = cumulative[keep, -1]
+        n_used[pending[keep]] += block
+        pending = pending[keep]
+    if pending.size:
+        raise RuntimeError("some sequential tests did not stop; raise max_blocks")
+    return n_used, decided_h1
+
+
+def multiclass_linear_discriminants(x, means, S) -> np.ndarray:
+    """Equal-prior, shared-covariance Gaussian discriminants, shape (..., K).
+
+    g_k(x) = mu_k^T S^{-1} x - mu_k^T S^{-1} mu_k / 2; the decision is argmax_k.
+    """
+    mean_matrix = np.asarray(means, dtype=float)
+    covariance = np.asarray(S, dtype=float)
+    points = np.asarray(x, dtype=float)
+    if mean_matrix.ndim != 2 or covariance.shape != (mean_matrix.shape[1],) * 2:
+        raise ValueError("means must be (K, d) and S must be (d, d)")
+    np.linalg.cholesky(covariance)  # rejects non-positive-definite S
+    weights = np.linalg.solve(covariance, mean_matrix.T)          # (d, K)
+    offsets = -0.5 * np.sum(mean_matrix.T * weights, axis=0)      # (K,)
+    return points @ weights + offsets
+
+
+def gaussian_orthant_probability_2d(mean, cov) -> float:
+    """P(D1 > 0, D2 > 0) for D ~ N(mean, cov) with a positive-definite 2 x 2 cov.
+
+    Conditions on D1 and integrates the Gaussian tail of D2 by adaptive quadrature.
+    """
+    from scipy.integrate import quad
+    from scipy.special import ndtr
+    m1, m2 = float(mean[0]), float(mean[1])
+    s1, s2 = np.sqrt(cov[0, 0]), np.sqrt(cov[1, 1])
+    rho = cov[0, 1] / (s1 * s2)
+    if not abs(rho) < 1:
+        raise ValueError("covariance must be nonsingular")
+    scale = s2 * np.sqrt(1 - rho**2)
+
+    def integrand(u):
+        z = (u - m1) / s1
+        return np.exp(-0.5 * z * z) / (s1 * np.sqrt(2 * np.pi)) * ndtr((m2 + rho * s2 * z) / scale)
+
+    value, _ = quad(integrand, 0.0, np.inf, epsabs=1e-13, epsrel=1e-12, limit=400)
+    return float(value)
+
+
+def multiclass_confusion_analytic(means, S) -> np.ndarray:
+    """Exact confusion matrix P(decide j | true i) for three Gaussian classes.
+
+    Equal priors and a shared covariance S. For decision j the two discriminant
+    differences g_j - g_k are jointly Gaussian, so each entry is a bivariate
+    orthant probability. Rows sum to one.
+    """
+    mean_matrix = np.asarray(means, dtype=float)
+    covariance = np.asarray(S, dtype=float)
+    if mean_matrix.shape[0] != 3:
+        raise ValueError("this helper handles exactly three classes")
+    weights = np.linalg.solve(covariance, mean_matrix.T)          # columns a_k
+    offsets = -0.5 * np.sum(mean_matrix.T * weights, axis=0)
+    confusion = np.zeros((3, 3))
+    for j in range(3):
+        others = [k for k in range(3) if k != j]
+        v = np.array([weights[:, j] - weights[:, k] for k in others])   # (2, d)
+        c = np.array([offsets[j] - offsets[k] for k in others])
+        cov_d = v @ covariance @ v.T
+        for i in range(3):
+            confusion[i, j] = gaussian_orthant_probability_2d(v @ mean_matrix[i] + c, cov_d)
+    return confusion
