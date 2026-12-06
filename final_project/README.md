@@ -10,24 +10,8 @@
 | --- | --- |
 | Christian Ruelas | Part I Steps 1, 2, and 4; initial detector helpers and Part I integration. |
 | Arun Nambiar | Part I Steps 3 and 5, ROC helper, parameter-estimation experiments, and original Bonuses A–D. |
-| Ibrahim Elsousi | Part II Track A5, model and derivations, simulations and limitations; report and editable LaTeX; final integration and audit corrections. |
+| Ibrahim Elsousi | Part II Track A5, model and derivations, simulations and limitations. |
 | Everyone | Present their own work in the recorded demo and review the final submission. |
-
-**Bonus credit requested: A and D only.** B and C remain clearly labeled optional extensions, with no credit requested. Keep their cells when reproducing these saved outputs: deleting them changes the random stream used by later experiments.
-
-## Files to submit
-
-Keep this entire `final_project/` directory together in the repository:
-
-- `part1.ipynb` and `part2.ipynb`: executed notebooks with derivations and interpretations.
-- `finallib.py`: all five required functions, estimation helpers, and bonus helpers; imported by both notebooks.
-- `README.md`: track, team, seed, run instructions, runtime, and eventual demo link.
-- `report.pdf`: the single five-page report; `report.tex`: editable LaTeX source.
-- `figures/` and `results/`: all 15 figures and the tables produced by the submitted runs.
-- `requirements.txt` and `requirements-tested.txt`: dependencies and tested versions.
-- `demo_script.md`, `SUBMISSION_AUDIT.md`, and `verify_submission.py`: preparation and verification aids.
-
-The recording may be hosted externally; the handout asks for its link in this README. The script is a preparation aid, not a replacement for the recording. The handout calls its example directory `final/`; this repository retains the team's existing `final_project/` location. Submit one team submission on Canvas using the course's submission interface.
 
 ## Run from a clean kernel
 
