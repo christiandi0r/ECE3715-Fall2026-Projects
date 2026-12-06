@@ -254,3 +254,46 @@ def multiclass_confusion_analytic(means, S) -> np.ndarray:
         for i in range(3):
             confusion[i, j] = gaussian_orthant_probability_2d(v @ mean_matrix[i] + c, cov_d)
     return confusion
+
+
+
+def conic_gaussian_probability(coef, mu, S):
+    """P(c0+c1*x+c2*y+c3*x*x+c4*x*y+c5*y*y > 0), via conditional Gaussian quadrature."""
+    from scipy.integrate import quad
+    from scipy.special import ndtr
+    from math import exp, sqrt, pi
+    c0,c1,c2,c3,c4,c5=map(float,coef)
+    mx,my=map(float,mu);sx=sqrt(S[0,0]);beta=S[1,0]/S[0,0]
+    sy=sqrt(S[1,1]-S[1,0]*S[0,1]/S[0,0])
+    def integrand(z):
+        x=mx+sx*z; b=c2+c4*x; c=c0+c1*x+c3*x*x; center=my+beta*(x-mx)
+        if abs(c5)<1e-14:
+            if abs(b)<1e-14:p=float(c>0)
+            elif b>0:p=ndtr((center+c/b)/sy)
+            else:p=ndtr((-c/b-center)/sy)
+        else:
+            disc=b*b-4*c5*c
+            if disc<=0:p=float(c5>0)
+            else:
+                root=sqrt(disc)
+                r1,r2=sorted(((-b-root)/(2*c5),(-b+root)/(2*c5)))
+                lo,hi=(r1-center)/sy,(r2-center)/sy
+                p=ndtr(lo)+ndtr(-hi) if c5>0 else ndtr(hi)-ndtr(lo)
+        return exp(-z*z/2)/sqrt(2*pi)*p
+    breaks=[]
+    poly=np.trim_zeros([c4*c4-4*c5*c3,2*c2*c4-4*c5*c1,c2*c2-4*c5*c0], 'f')
+    if len(poly)>1:
+        for root in np.roots(poly):
+            if abs(root.imag)<1e-10:
+                z=(root.real-mx)/sx
+                if -10<z<10:breaks.append(float(z))
+    if abs(c5)<1e-14 and c4:
+        z=(-c2/c4-mx)/sx
+        if -10<z<10:breaks.append(z)
+    value,err=quad(integrand,-10,10,points=sorted(set(breaks)),epsabs=2e-9,epsrel=2e-8,limit=200)
+    # The omitted marginal tail is bounded by 2 Phi(-10), independently of the region.
+    bounded=float(np.clip(value,0.,1.))
+    # Integrating a region of probability one can exceed one by roundoff.
+    assert abs(bounded-value)<=max(err,1e-12)
+    return bounded,float(err+abs(bounded-value)+2*ndtr(-10))
+
