@@ -2,8 +2,6 @@
 
 **Part II: Track A5 — Medical screening.** Part I Steps 1–5, Part II, the shared library, executed outputs, and the five-page report are complete. The report focuses on Part II with one Part I calibration paragraph. See [SUBMISSION_AUDIT.md](SUBMISSION_AUDIT.md) for the requirement-by-requirement review.
 
-**Demo: NOT RECORDED.** The team confirmed this on December 5, 2026. Record the 5–10 minute walkthrough with all three members speaking, then replace this status with the actual sharing link and check that the instructor can open it. Use [demo_script.md](demo_script.md) for the speaking parts and screen actions. This is the remaining acceptance-checklist item; the submission is not fully ready until the link is present.
-
 ## Team and contributions
 
 | Member | Work |
