@@ -1,0 +1,2 @@
+N_per_class,repetitions,skewness,SE_of_skewness,mean_minus_median,fraction_above_Bayes+0.05,SE_fraction_above_Bayes+0.05,resampled_means_count,draws_per_resampled_mean,SE_of_mean_over_50_draws,max_test_error,mean_of_50_reps_5th_pct,mean_of_50_reps_95th_pct
+10,2000,2.7003425017912748,0.30090819405036084,0.006038344999999973,0.0695,0.005686376262612245,2000,50,0.002927296367338062,0.37035,0.17267297,0.18197435

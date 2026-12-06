@@ -1,0 +1,14 @@
+file,panel,title,xlabel,ylabel,legend
+figure1_optimal_boundary.png,1,Figure 1. Correlated Gaussian classes and the optimal decision boundary,Measurement $x_1$,Measurement $x_2$,True
+figure2_roc_linear.png,1,Figure 2. ROC curves of the optimal and naive detectors (linear axes),False-alarm probability $P_{FA}$,Detection probability $P_D$,True
+figure3_roc_log.png,1,Figure 3. ROC curves of the optimal and naive detectors (log $P_{FA}$ axis),False-alarm probability $P_{FA}$ (log scale),Detection probability $P_D$,True
+figure4_unequal_covariances.png,1,Figure 4. Unequal covariances: quadratic and linear decision boundaries,Measurement $x_1$,Measurement $x_2$,True
+figure5_test_error_vs_N.png,1,Figure 5. Test error of the estimated-parameter detector against training size,Training samples per class $N$ (log scale),Test error,True
+figure6_test_error_histogram_N10.png,1,Figure 6. Distribution of test error across training draws at $N=10$ per class,Test error,Number of training draws,True
+figure7_neyman_pearson_cloud.png,1,"Figure 7. Neyman-Pearson: 10,000 random rules below the optimal ROC",False-alarm probability $P_{FA}$,Detection probability $P_D$,True
+figure7_neyman_pearson_cloud.png,2,"Figure 7. Neyman-Pearson: 10,000 random rules below the optimal ROC",Estimated disagreement with matched LR rule,"Deterministic gap below ROC, $P_D^*(P_{FA})-P_D$",True
+figure8_three_class_regions.png,1,Figure 8. Decision regions of the three-class Gaussian detector (shared covariance),Measurement $x_1$,Measurement $x_2$,True
+figure9_cost_sensitive.png,1,Figure 9. Cost-sensitive detection: the minimum-risk operating point moves along the ROC,False-alarm probability $P_{FA}$,Detection probability $P_D$,True
+figure9_cost_sensitive.png,2,Figure 9. Cost-sensitive detection: the minimum-risk operating point moves along the ROC,Threshold $\tau$ on the log-likelihood ratio,Risk / risk of the best data-free rule,True
+figure10_sprt_vs_fixed.png,1,Figure 10. Wald's sequential test and fixed-sample benchmarks,SNR $10\log_{10}\delta^2$ (dB),Samples to a decision,True
+figure10_sprt_vs_fixed.png,2,Figure 10. Wald's sequential test and fixed-sample benchmarks,SNR $10\log_{10}\delta^2$ (dB),SPRT mean samples / fixed-test samples,True

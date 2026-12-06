@@ -1,0 +1,10 @@
+{
+  "notebook": "part2.ipynb",
+  "seconds": 5.357424093999953,
+  "clean_kernel": true,
+  "code_cells": 7,
+  "errors": 0,
+  "execution_method": "Fresh Python process with a new IPython/Jupyter InProcessKernel; TCP and IPC socket binding unavailable in audit environment",
+  "OPENBLAS_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1"
+}

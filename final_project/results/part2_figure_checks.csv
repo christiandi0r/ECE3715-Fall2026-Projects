@@ -1,0 +1,7 @@
+file,panel,title,xlabel,ylabel,legend
+part2_figure1_biomarker.png,1,Figure II-1. Gaussian biomarker model and threshold,Standardized biomarker X,Probability density,True
+part2_figure2_roc.png,1,"Figure II-2(a). ROC, linear scale",False-positive rate,Sensitivity,True
+part2_figure2_roc.png,2,"Figure II-2(b). ROC, tail detail",False-positive rate,Sensitivity,True
+part2_figure3_ppv.png,1,Figure II-3. Prevalence changes the meaning of a positive test,Disease prevalence (%),Positive predictive value (%),True
+part2_figure4_counts.png,1,Figure II-4. Expected outcomes at the 99% / 99% threshold,Disease prevalence,"Expected count per 100,000 people",True
+part2_figure5_mismatch.png,1,Figure II-5. Model mismatch at 0.1% prevalence,Healthy-population standard deviation,Positive predictive value (%),True

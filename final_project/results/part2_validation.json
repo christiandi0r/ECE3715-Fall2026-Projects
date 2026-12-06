@@ -13,12 +13,11 @@
     4,
     5
   ],
-  "part1_and_shared_helpers_edited": false,
-  "roc_validation": "Exact agreement with sklearn full ROC vertices",
+  "part1_and_shared_helpers_edited": true,
+  "roc_validation": "Exact agreement with sklearn full ROC vertices, including deterministic ties",
   "seed": 791607502,
+  "execution_method": "Fresh Python process with a new IPython/Jupyter InProcessKernel; TCP and IPC socket binding unavailable in audit environment",
   "pending_team_items": [
-    "Part I Step 5",
-    "recorded demo and README link",
-    "final integrated team review"
+    "recorded demo and README link"
   ]
 }

@@ -1,3 +1,3 @@
 detector,n_per_class,vertices,tie_free,first_vertex,last_vertex,max_abs_diff_P_FA_vs_sklearn,max_abs_diff_P_D_vs_sklearn,AUC_minus_sklearn,sweep_seconds
-Optimal,1000000,2000001,Yes,"(0, 0)","(1, 1)",0.0,0.0,0.0,0.5727661999990232
-Naive,1000000,2000001,Yes,"(0, 0)","(1, 1)",0.0,0.0,0.0,0.6162494000163861
+Optimal,1000000,2000001,Yes,"(0, 0)","(1, 1)",0.0,0.0,0.0,0.41949196399991706
+Naive,1000000,2000001,Yes,"(0, 0)","(1, 1)",0.0,0.0,0.0,0.34909666499993364

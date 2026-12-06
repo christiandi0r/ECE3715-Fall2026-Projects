@@ -1,0 +1,2 @@
+test_trials_per_class,analytic_Pe,test_set_Pe,standard_error,test_minus_analytic,difference_in_SE
+100000,0.15865525393145707,0.15786,0.0008152867725530693,-0.0007952539314570739,-0.975428472814219

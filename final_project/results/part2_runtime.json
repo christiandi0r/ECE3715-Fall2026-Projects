@@ -1,5 +1,5 @@
 {
-  "seconds": 3.4347990080000272,
+  "seconds": 4.9523329280000326,
   "limit_seconds": 900,
   "seed": 791607502,
   "spawn_key": [
@@ -12,7 +12,5 @@
   "python": "3.12.16",
   "numpy": "2.3.5",
   "scipy": "1.17.0",
-  "matplotlib": "3.10.8",
-  "clean_kernel": true,
-  "execution_method": "Fresh in-process IPython kernel; sockets unavailable in validation environment"
+  "matplotlib": "3.10.8"
 }
