@@ -85,12 +85,3 @@ Part II uses 1,000,000 observations per class, seven independent population coho
 - Raising specificity to 99.99% raises PPV to about 89.20% at the same prevalence while sensitivity falls to 82.48%. Increasing healthy standard deviation to 1.15 with the original threshold lowers predicted PPV to about 4.40%.
 
 Bonus A evaluates all 10,000 random boundaries using exact Gaussian tails or conditional quadrature; separate Monte Carlo checks carry trial counts and SEs. Bonus D compares average stopping times with fixed-sample tests and reports achieved error rates and sampling uncertainty. Only A and D are selected for bonus credit.
-
-## Submission checklist
-
-- Both notebooks have saved outputs from complete runs without errors.
-- The shared library, dependencies, figures, tables, and five-page report are included.
-- The README names the track, team contributions, seed, and measured runtimes.
-- The recorded demo is linked above; confirm it is public or unlisted so the instructor can watch it.
-- Keep `tmp/`, `__pycache__/`, and notebook checkpoints out of Git.
-- Submit one complete package per team.
