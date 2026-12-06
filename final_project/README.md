@@ -2,11 +2,11 @@
 
 **Part II: Track A5 - Medical screening.** Part I Steps 1-5, Part II, the shared library, executed outputs, figures, numerical tables, and the five-page `report.pdf` are complete. **Bonuses A and D** are selected for credit. B and C remain additional extensions, not additional bonus claims.
 
-The remaining team item is to record the demo and add its accessible link below.
+The recorded team demo is linked below.
 
 ## Recorded demo
 
-**Status: recording link not yet supplied.** Replace this line with the actual URL after recording and confirm that the instructor can open it.
+[Watch the team video demo on YouTube](https://www.youtube.com/watch?v=UFvN59TSqtc)
 
 ## Team and contributions
 
@@ -89,6 +89,6 @@ Bonus A evaluates all 10,000 random boundaries using exact Gaussian tails or con
 - Both notebooks have saved outputs from complete runs without errors.
 - The shared library, dependencies, figures, tables, and five-page report are included.
 - The README names the track, team contributions, seed, and measured runtimes.
-- Add the actual demo link and verify instructor access before submission.
+- The recorded demo is linked above; confirm it is public or unlisted so the instructor can watch it.
 - Keep `tmp/`, `__pycache__/`, and notebook checkpoints out of Git.
 - Submit one complete package per team.
