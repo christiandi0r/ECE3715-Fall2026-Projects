@@ -1,6 +1,6 @@
 # ECE 3715 Final Project: Detection, Decision and Estimation
 
-**Part II: Track A5 — Medical screening.** Part I Steps 1–5, Part II, the shared library, executed outputs, and the five-page report are complete. The report focuses on Part II with one Part I calibration paragraph. See [SUBMISSION_AUDIT.md](SUBMISSION_AUDIT.md) for the requirement-by-requirement review.
+**Part II: Track A5 — Medical screening.** Part I Steps 1–5, Part II, the shared library, executed outputs, and the five-page report are complete. The report focuses on Part II with one Part I calibration paragraph.
 
 ## Team and contributions
 
