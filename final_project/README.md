@@ -1,45 +1,94 @@
 # ECE 3715 Final Project: Detection, Decision and Estimation
 
-**Part II: Track A5 — Medical screening.** Part I Steps 1–5, Part II, the shared library, executed outputs, and the five-page report are complete. The report focuses on Part II with one Part I calibration paragraph.
+**Part II: Track A5 - Medical screening.** Part I Steps 1-5, Part II, the shared library, executed outputs, figures, numerical tables, and the five-page `report.pdf` are complete. **Bonuses A and D** are selected for credit. B and C remain additional extensions, not additional bonus claims.
+
+The remaining team item is to record the demo and add its accessible link below.
+
+## Recorded demo
+
+**Status: recording link not yet supplied.** Replace this line with the actual URL after recording and confirm that the instructor can open it.
 
 ## Team and contributions
 
 | Member | Work |
 | --- | --- |
 | Christian Ruelas | Part I Steps 1, 2, and 4; initial detector helpers and Part I integration. |
-| Arun Nambiar | Part I Steps 3 and 5, ROC helper, parameter-estimation experiments, and original Bonuses A–D. |
-| Ibrahim Elsousi | Part II Track A5, model and derivations, simulations and limitations. |
-| Everyone | Present their own work in the recorded demo and review the final submission. |
+| Arun Nambiar | Part I Steps 3 and 5, ROC helper, parameter-estimation experiments, and original Bonuses A-D. |
+| Ibrahim Elsousi | Part II Track A5, probability model and derivations, simulations, and limitations. |
+| Everyone | Review the report and final submission; present their own work in the recorded demo. |
 
-## Run from a clean kernel
+## Project files
 
-Use Python 3.12. From this directory:
+| File or folder | Contents |
+| --- | --- |
+| `part1.ipynb` | Calibration Steps 1-5, selected Bonuses A/D, and optional extensions B/C; saved outputs included. |
+| `part2.ipynb` | Medical-screening model, derivations, ROC, prevalence experiments, threshold tradeoffs, and variance mismatch. |
+| `finallib.py` | Shared detection, ROC, parameter-estimation, and bonus helpers, imported by both notebooks. |
+| `report.pdf` | Five-page standalone report focused on Part II, with Part I calibration results. |
+| `requirements.txt` | Dependencies for running both notebooks. |
+| `figures/` | Ten Part I figures and five Part II figures. |
+| `results/` | Full-precision tables, summaries, figure checks, runtime records, and validation records. |
+
+## Run from clean kernels
+
+Use Python 3.12. From this folder:
 
 ```bash
-python -m pip install -r requirements-tested.txt
+python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-Open each notebook, select **Restart Kernel and Run All**, and save after completion. No data downloads, credentials, earlier mini-project folders, or manual input are needed. Figures and result tables are regenerated. For command-line execution:
+Open each notebook, select **Restart Kernel and Run All**, and save after completion. Run with this folder as the working directory so `finallib.py` imports correctly. No external dataset, credentials, earlier mini-project folders, or manual inputs are required. Figures and tables are regenerated in `figures/` and `results/`.
+
+For command-line execution:
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 part1.ipynb
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 part2.ipynb
-python verify_submission.py
 ```
 
-Measured full fresh-kernel execution: **49.37 s for Part I** (limit 300 s) and **5.36 s for Part II** (limit 900 s). This includes all optional extensions. Notebook timers report 48.94 s and 4.95 s respectively. Timings depend on hardware. The audit used separate fresh Python processes, each with a new Jupyter `InProcessKernel`, because this execution environment blocks TCP/IPC socket binding. All 32 and 7 code cells ran sequentially without errors; saved execution counts and outputs are included. The ordinary external-kernel launch commands above were not executable in that restricted environment. See `results/part*_audit_execution.json`.
+The notebook timers enforce the full runtime limits: **300 seconds for Part I** and **900 seconds for Part II**. The nbconvert timeout is a per-cell timeout. Rerun both notebooks before submitting a changed experiment and keep every number in the report consistent with the saved run.
 
-Build the editable report from this directory using `tectonic report.tex`, or run `pdflatex report.tex` twice. The figures must remain in `figures/`. The checked PDF is five pages, with numbered, captioned figures and resolved references.
+The checked report is supplied as `report.pdf`. These instructions do not require a separate verification script or uncommitted LaTeX source.
+
+## Verification
+
+On **December 6, 2026**, GitHub snapshot `ccb2bd4f5a5ddc36011f9d45cbe60e39d30568d2` was independently rerun unchanged in two separate fresh external Jupyter kernels. All **32 Part I code cells** and **7 Part II code cells** executed without errors, including their embedded deterministic assertions and library comparisons.
+
+| Notebook | Internal timer | Full execution including kernel overhead | Limit |
+| --- | --- | --- | --- |
+| Part I, including all bonuses and extensions | 153.27 s | 160.01 s | 300 s |
+| Part II | 13.44 s | 15.92 s | 900 s |
+
+This check used Python 3.12.14, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2, and scikit-learn 1.9.1. It ran in an isolated local folder, retaining the committed notebooks, tables, and report as the submitted run. The Part II numerical summary reproduced exactly. See `results/final_review_2026-12-06.json`.
+
+The earlier submitted run remains documented in `results/part1_runtime.json`, `results/part2_runtime.json`, and the December 5 audit records. Those notebook timers are 48.94 s and 4.95 s on the earlier environment. They are distinct from the December 6 measurements; timings depend on hardware and package versions. All five report pages were visually checked, and its Part II tables agree with the saved numerical summary.
 
 ## Randomness and uncertainty
 
-Seed: **791607502**. The existing project record says it was drawn once on November 27, 2026 using `np.random.default_rng().integers(0, 2**31)` in a scratch process. It is hard coded in both setup cells and was retained during this audit.
+Seed: **791607502**, drawn once on November 27, 2026 in a scratch process using `np.random.default_rng().integers(0, 2**31)`. It is hard coded in both setup cells.
 
-Each notebook recreates the same root generator. Part I uses child `(0,)`; Part II reserves child `(0,)` and uses child `(1,)`. Each part uses only its assigned child thereafter, including the SciPy CDF check in optional extension B. There are no `default_rng` calls below setup and no reseeding. Rerunning an individual sampling cell advances its stream; reproduce results by restarting and running all cells in order.
+Each notebook recreates the same root generator. Part I uses child `(0,)`; Part II reserves that child and uses child `(1,)`. Each part uses only its assigned child thereafter, including the SciPy CDF check in optional extension B. There are no `default_rng` calls below setup and no reseeding. Rerunning a sampling cell advances its stream; restart and run all cells to reproduce results.
 
-Part I Steps 2–4 use 1,000,000 observations per class. Step 5 uses 2,000 independent training draws at each size and a separate fixed test set of 100,000 per class. Its SE of a mean is conditional on that shared test set; the exact Gaussian error of each fitted rule also isolates training uncertainty. Small empirical values below Bayes are explained by the fixed test set's own Bayes-rule offset. The handout's rounded simulation benchmarks are compared explicitly; they are not treated as exact expectations or as having an invented reference uncertainty.
+Part I Steps 2-4 use 1,000,000 observations per class. Step 5 uses 2,000 independent training draws at each size and a separate fixed test set of 100,000 per class. Its SE of a mean is conditional on that shared test set. Exact Gaussian errors isolate training uncertainty, and the true Bayes rule scored on the same test set explains small empirical values below the theoretical Bayes line. Figure 5 bars are fifth-to-ninety-fifth percentiles across training draws, not confidence intervals for the mean.
 
-Part II uses 1,000,000 observations per class, seven independent population cohorts of 2,000,000, and a fresh 2,000,000-person mismatch cohort. PPV standard errors use the number of positive tests, not the cohort size. Signed differences and pointwise intervals are printed, including the two prevalence intervals that exclude theory. This is a synthetic model with no patient dataset or clinical claims.
+Part II uses 1,000,000 observations per class, seven independent population cohorts of 2,000,000 people, and a fresh 2,000,000-person mismatch cohort. PPV standard errors use the number of positive tests, not the cohort size. Signed differences and pointwise intervals are printed, including the two prevalence intervals that exclude theory. The model is synthetic and uses no patient dataset. Monte Carlo uncertainty does not quantify uncertainty about a real medical test.
 
-Bonus A evaluates all 10,000 random boundaries deterministically (Gaussian tails for lines and conditional quadrature for conics); its separate Monte Carlo checks carry counts and SEs. Bonus D reports both achieved error rates and sampling uncertainty when comparing average stopping times with fixed-sample tests.
+## Main results
+
+- Part I: the optimal weight is `[1, 0]`, the boundary is `x1 = 2`, squared Mahalanobis separation is 4, and analytic Bayes error is 0.158655254. The naive projection makes about 8.63% more errors.
+- With unequal covariances, the Bayes boundary is a hyperbola. Saved errors are 0.0884435 for Bayes, 0.1188010 for the reused rule, and 0.0976280 for the pooled rule. Tables include standard errors and paired comparisons.
+- At 500 training samples per class, the mean exact fitted-rule error is within 0.5% relative of Bayes. In ten dimensions, pooled covariance becomes nonsingular at six samples per class, matching the degrees-of-freedom count.
+- Part II: 99% sensitivity and specificity still give only **9.0164% PPV at 0.1% prevalence**. Per 100,000 people, expected counts are **99 true positives and 999 false positives**. The equal-count prevalence is **1%**.
+- Raising specificity to 99.99% raises PPV to about 89.20% at the same prevalence while sensitivity falls to 82.48%. Increasing healthy standard deviation to 1.15 with the original threshold lowers predicted PPV to about 4.40%.
+
+Bonus A evaluates all 10,000 random boundaries using exact Gaussian tails or conditional quadrature; separate Monte Carlo checks carry trial counts and SEs. Bonus D compares average stopping times with fixed-sample tests and reports achieved error rates and sampling uncertainty. Only A and D are selected for bonus credit.
+
+## Submission checklist
+
+- Both notebooks have saved outputs from complete runs without errors.
+- The shared library, dependencies, figures, tables, and five-page report are included.
+- The README names the track, team contributions, seed, and measured runtimes.
+- Add the actual demo link and verify instructor access before submission.
+- Keep `tmp/`, `__pycache__/`, and notebook checkpoints out of Git.
+- Submit one complete package per team.
