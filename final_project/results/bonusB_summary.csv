@@ -1,4 +1,0 @@
-quantity,analytic,simulated,standard_error,difference_in_SE,trials_per_class,MC_minus_analytic
-"Bayes error, three classes",0.18091947301795075,0.18051933333333334,0.00022058749942772772,-1.8139726215469978,1000000,-0.0004001396846174121
-max |quadrature - SciPy bivariate CDF| over 9 entries,1.1102230246251565e-16,n/a,n/a,n/a,n/a,n/a
-mean discriminant gap at the vertex (should be 0),0.0,n/a,n/a,n/a,n/a,n/a
