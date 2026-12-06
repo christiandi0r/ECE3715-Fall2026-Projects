@@ -7,8 +7,5 @@ figure5_test_error_vs_N.png,1,Figure 5. Test error of the estimated-parameter de
 figure6_test_error_histogram_N10.png,1,Figure 6. Distribution of test error across training draws at $N=10$ per class,Test error,Number of training draws,True
 figure7_neyman_pearson_cloud.png,1,"Figure 7. Neyman-Pearson: 10,000 random rules below the optimal ROC",False-alarm probability $P_{FA}$,Detection probability $P_D$,True
 figure7_neyman_pearson_cloud.png,2,"Figure 7. Neyman-Pearson: 10,000 random rules below the optimal ROC",Estimated disagreement with matched LR rule,"Deterministic gap below ROC, $P_D^*(P_{FA})-P_D$",True
-figure8_three_class_regions.png,1,Figure 8. Decision regions of the three-class Gaussian detector (shared covariance),Measurement $x_1$,Measurement $x_2$,True
-figure9_cost_sensitive.png,1,Figure 9. Cost-sensitive detection: the minimum-risk operating point moves along the ROC,False-alarm probability $P_{FA}$,Detection probability $P_D$,True
-figure9_cost_sensitive.png,2,Figure 9. Cost-sensitive detection: the minimum-risk operating point moves along the ROC,Threshold $\tau$ on the log-likelihood ratio,Risk / risk of the best data-free rule,True
 figure10_sprt_vs_fixed.png,1,Figure 10. Wald's sequential test and fixed-sample benchmarks,SNR $10\log_{10}\delta^2$ (dB),Samples to a decision,True
 figure10_sprt_vs_fixed.png,2,Figure 10. Wald's sequential test and fixed-sample benchmarks,SNR $10\log_{10}\delta^2$ (dB),SPRT mean samples / fixed-test samples,True

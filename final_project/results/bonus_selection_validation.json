@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-06",
+  "part1_code_cells": 28,
+  "execution_errors": 0,
+  "method": "Fresh external Jupyter kernel, all Part I cells executed in order",
+  "completed_steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "bonus_submitted": [
+    "A",
+    "D"
+  ],
+  "part1_seconds": 94.58460669999477,
+  "part1_figures": 8,
+  "part2_figures": 5,
+  "bonus_D_regenerated": true,
+  "figure_numbers_retained_for_recorded_demo": true,
+  "part2_code_unchanged": true,
+  "note": "Supersedes earlier Part I validation records that included optional extensions."
+}

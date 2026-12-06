@@ -1,6 +1,6 @@
 # ECE 3715 Final Project: Detection, Decision and Estimation
 
-**Part II: Track A5 - Medical screening.** Part I Steps 1-5, Part II, the shared library, executed outputs, figures, numerical tables, and the five-page `report.pdf` are complete. **Bonuses A and D** are selected for credit. B and C remain additional extensions, not additional bonus claims.
+**Part II: Track A5 - Medical screening.** Part I Steps 1-5, Part II, the shared library, executed outputs, figures, numerical tables, and the five-page `report.pdf` are complete. **Bonuses A and D** are included for credit.
 
 The recorded team demo is linked below.
 
@@ -13,7 +13,7 @@ The recorded team demo is linked below.
 | Member | Work |
 | --- | --- |
 | Christian Ruelas | Part I Steps 1, 2, and 4; initial detector helpers and Part I integration. |
-| Arun Nambiar | Part I Steps 3 and 5, ROC helper, parameter-estimation experiments, and original Bonuses A-D. |
+| Arun Nambiar | Part I Steps 3 and 5, ROC helper, parameter-estimation experiments, and Bonuses A and D. |
 | Ibrahim Elsousi | Part II Track A5, probability model and derivations, simulations, and limitations. |
 | Everyone | Review the report and final submission; present their own work in the recorded demo. |
 
@@ -21,12 +21,12 @@ The recorded team demo is linked below.
 
 | File or folder | Contents |
 | --- | --- |
-| `part1.ipynb` | Calibration Steps 1-5, selected Bonuses A/D, and optional extensions B/C; saved outputs included. |
+| `part1.ipynb` | Calibration Steps 1-5, Bonuses A and D; saved outputs included. |
 | `part2.ipynb` | Medical-screening model, derivations, ROC, prevalence experiments, threshold tradeoffs, and variance mismatch. |
 | `finallib.py` | Shared detection, ROC, parameter-estimation, and bonus helpers, imported by both notebooks. |
 | `report.pdf` | Five-page standalone report focused on Part II, with Part I calibration results. |
 | `requirements.txt` | Dependencies for running both notebooks. |
-| `figures/` | Ten Part I figures and five Part II figures. |
+| `figures/` | Eight Part I figures and five Part II figures. Original figure numbers are retained for the recorded demo. |
 | `results/` | Full-precision tables, summaries, figure checks, runtime records, and validation records. |
 
 ## Run from clean kernels
@@ -53,22 +53,26 @@ The checked report is supplied as `report.pdf`. These instructions do not requir
 
 ## Verification
 
-On **December 6, 2026**, GitHub snapshot `ccb2bd4f5a5ddc36011f9d45cbe60e39d30568d2` was independently rerun unchanged in two separate fresh external Jupyter kernels. All **32 Part I code cells** and **7 Part II code cells** executed without errors, including their embedded deterministic assertions and library comparisons.
+The current Part I notebook contains Steps 1-5 and Bonuses A and D only.
+All **28 Part I code cells** passed in a fresh external Jupyter kernel after
+this cleanup. The current notebook timer is **94.58 seconds**, below
+the 300-second limit. Bonus D outputs were regenerated using the continuing
+random stream after Bonus A. See `results/part1_runtime.json` and
+`results/bonus_selection_validation.json`.
 
-| Notebook | Internal timer | Full execution including kernel overhead | Limit |
-| --- | --- | --- | --- |
-| Part I, including all bonuses and extensions | 153.27 s | 160.01 s | 300 s |
-| Part II | 13.44 s | 15.92 s | 900 s |
-
-This check used Python 3.12.14, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2, and scikit-learn 1.9.1. It ran in an isolated local folder, retaining the committed notebooks, tables, and report as the submitted run. The Part II numerical summary reproduced exactly. See `results/final_review_2026-12-06.json`.
-
-The earlier submitted run remains documented in `results/part1_runtime.json`, `results/part2_runtime.json`, and the December 5 audit records. Those notebook timers are 48.94 s and 4.95 s on the earlier environment. They are distinct from the December 6 measurements; timings depend on hardware and package versions. All five report pages were visually checked, and its Part II tables agree with the saved numerical summary.
+Part II was independently verified on December 6 in a fresh external Jupyter
+kernel: all 7 code cells passed, with 13.44 seconds on its internal timer
+(15.92 seconds including kernel overhead). Its numerical summary reproduced
+exactly. The committed Part II runtime record is from the earlier environment
+and reports 4.95 seconds. Times depend on hardware and package versions.
+All five report pages were visually checked, and the Part II report tables
+agree with the saved numerical summary.
 
 ## Randomness and uncertainty
 
 Seed: **791607502**, drawn once on November 27, 2026 in a scratch process using `np.random.default_rng().integers(0, 2**31)`. It is hard coded in both setup cells.
 
-Each notebook recreates the same root generator. Part I uses child `(0,)`; Part II reserves that child and uses child `(1,)`. Each part uses only its assigned child thereafter, including the SciPy CDF check in optional extension B. There are no `default_rng` calls below setup and no reseeding. Rerunning a sampling cell advances its stream; restart and run all cells to reproduce results.
+Each notebook recreates the same root generator. Part I uses child `(0,)`; Part II reserves that child and uses child `(1,)`. Each part uses only its assigned child thereafter. There are no `default_rng` calls below setup and no reseeding. Rerunning a sampling cell advances its stream; restart and run all cells to reproduce results.
 
 Part I Steps 2-4 use 1,000,000 observations per class. Step 5 uses 2,000 independent training draws at each size and a separate fixed test set of 100,000 per class. Its SE of a mean is conditional on that shared test set. Exact Gaussian errors isolate training uncertainty, and the true Bayes rule scored on the same test set explains small empirical values below the theoretical Bayes line. Figure 5 bars are fifth-to-ninety-fifth percentiles across training draws, not confidence intervals for the mean.
 

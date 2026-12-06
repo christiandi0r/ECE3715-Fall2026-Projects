@@ -1,5 +1,5 @@
 {
-  "seconds": 4.9523329280000326,
+  "seconds": 9.54078090004623,
   "limit_seconds": 900,
   "seed": 791607502,
   "spawn_key": [
@@ -9,8 +9,8 @@
   "population_trials_each": 2000000,
   "prevalence_experiments": 7,
   "mismatch_experiments": 1,
-  "python": "3.12.16",
-  "numpy": "2.3.5",
-  "scipy": "1.17.0",
-  "matplotlib": "3.10.8"
+  "python": "3.14.8",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2"
 }
