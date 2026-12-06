@@ -6,7 +6,7 @@ The remaining team item is to record the demo and add its accessible link below.
 
 ## Recorded demo
 
-**Status: recording link not yet supplied.** Replace this line with the actual URL after recording and confirm that the instructor can open it.
+**Link:** https://youtu.be/UFvN59TSqtc
 
 ## Team and contributions
 
