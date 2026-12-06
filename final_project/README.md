@@ -49,8 +49,6 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 
 The notebook timers enforce the full runtime limits: **300 seconds for Part I** and **900 seconds for Part II**. The nbconvert timeout is a per-cell timeout. Rerun both notebooks before submitting a changed experiment and keep every number in the report consistent with the saved run.
 
-The checked report is supplied as `report.pdf`. These instructions do not require a separate verification script or uncommitted LaTeX source.
-
 ## Verification
 
 The current Part I notebook contains Steps 1-5 and Bonuses A and D only.
