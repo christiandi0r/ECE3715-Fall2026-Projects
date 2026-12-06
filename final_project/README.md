@@ -25,7 +25,6 @@ The remaining team item is to record the demo and add its accessible link below.
 | `part2.ipynb` | Medical-screening model, derivations, ROC, prevalence experiments, threshold tradeoffs, and variance mismatch. |
 | `finallib.py` | Shared detection, ROC, parameter-estimation, and bonus helpers, imported by both notebooks. |
 | `report.pdf` | Five-page standalone report focused on Part II, with Part I calibration results. |
-| `requirements.txt` | Dependencies for running both notebooks. |
 | `figures/` | Eight Part I figures and five Part II figures. |
 | `results/` | Full-precision tables, summaries, figure checks, runtime records, and validation records. |
 
