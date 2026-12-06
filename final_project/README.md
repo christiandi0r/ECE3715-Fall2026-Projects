@@ -1,12 +1,12 @@
 # ECE 3715 Final Project: Detection, Decision and Estimation
 
-**Part II: Track A5 - Medical screening.** Part I Steps 1-5, Part II, the shared library, executed outputs, figures, numerical tables, and the five-page `report.pdf` are complete. **Bonuses A and D** are selected for credit.
+**Part II: Track A5 - Medical screening.** Part I Steps 1-5, Part II, the shared library, executed outputs, figures, numerical tables, and the five-page `report.pdf` are complete. **Bonuses A and D** are included for credit.
 
-The remaining team item is to record the demo and add its accessible link below.
+The recorded team demo is linked below.
 
 ## Recorded demo
 
-**Link:** https://youtu.be/UFvN59TSqtc
+[Watch the team video demo on YouTube](https://www.youtube.com/watch?v=UFvN59TSqtc)
 
 ## Team and contributions
 
@@ -21,11 +21,12 @@ The remaining team item is to record the demo and add its accessible link below.
 
 | File or folder | Contents |
 | --- | --- |
-| `part1.ipynb` | Calibration Steps 1-5 and Bonuses A/D; saved outputs included. |
+| `part1.ipynb` | Calibration Steps 1-5, Bonuses A and D; saved outputs included. |
 | `part2.ipynb` | Medical-screening model, derivations, ROC, prevalence experiments, threshold tradeoffs, and variance mismatch. |
 | `finallib.py` | Shared detection, ROC, parameter-estimation, and bonus helpers, imported by both notebooks. |
 | `report.pdf` | Five-page standalone report focused on Part II, with Part I calibration results. |
-| `figures/` | Eight Part I figures and five Part II figures. |
+| `requirements.txt` | Dependencies for running both notebooks. |
+| `figures/` | Eight Part I figures and five Part II figures. Part I figures are numbered consecutively from 1 through 8. |
 | `results/` | Full-precision tables, summaries, figure checks, runtime records, and validation records. |
 
 ## Run from clean kernels
@@ -52,16 +53,20 @@ The checked report is supplied as `report.pdf`. These instructions do not requir
 
 ## Verification
 
-On **December 6, 2026**, Part I was revised from GitHub snapshot `f547935d249c85ff836d69e6f97163534a27e970` to contain Steps 1-5 and only the selected Bonuses A and D. All **28 code cells** ran in order from a fresh kernel with no errors, including the embedded assertions and library comparisons. The run regenerated eight figures and all current Part I tables. Steps 1-5 and Bonus A retain their original code and numerical results; their measured runtimes changed. Bonus D was rerun using the same Part I stream after Bonus A, and its new results appear in Figure 8 and `results/bonusD_sprt.csv`.
+The current Part I notebook contains Steps 1-5 and Bonuses A and D only.
+All **28 Part I code cells** passed in a fresh external Jupyter kernel after
+this cleanup. The current notebook timer is **94.58 seconds**, below
+the 300-second limit. Bonus D outputs were regenerated using the continuing
+random stream after Bonus A. See `results/part1_runtime.json` and
+`results/bonus_selection_validation.json`.
 
-| Notebook | Internal timer | Full execution including kernel overhead | Limit | Verification scope |
-| --- | --- | --- | --- | --- |
-| Revised Part I, Steps 1-5 and Bonuses A/D | 46.03 s | 47.71 s | 300 s | Current 28-cell run |
-| Part II | 13.44 s | 15.92 s | 900 s | Prior December 6 external-kernel check; unchanged in this revision |
-
-The current Part I run used a fresh Python process and a new IPython/Jupyter **InProcessKernel** because this environment blocked external TCP kernel startup before notebook execution. It used Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8, and scikit-learn 1.8.0. See `results/part1_audit_execution.json` and `results/part1_runtime.json`. Normal Jupyter instructions above remain the intended local workflow.
-
-The prior independent external-kernel check of snapshot `ccb2bd4f5a5ddc36011f9d45cbe60e39d30568d2` is retained as a historical record in `results/final_review_2026-12-06.json`; its 32-cell Part I measurements apply to the earlier version. That check ran all seven Part II code cells without errors and reproduced the Part II numerical summary exactly. Part II, its figures and tables, and the five-page report are unchanged by this revision. Their earlier submitted notebook timer remains in `results/part2_runtime.json`. The prior audit visually checked all five report pages and confirmed that its Part II tables agree with the saved numerical summary.
+Part II was independently verified on December 6 in a fresh external Jupyter
+kernel: all 7 code cells passed, with 13.44 seconds on its internal timer
+(15.92 seconds including kernel overhead). Its numerical summary reproduced
+exactly. The committed Part II runtime record is from the earlier environment
+and reports 4.95 seconds. Times depend on hardware and package versions.
+All five report pages were visually checked, and the Part II report tables
+agree with the saved numerical summary.
 
 ## Randomness and uncertainty
 
@@ -82,3 +87,12 @@ Part II uses 1,000,000 observations per class, seven independent population coho
 - Raising specificity to 99.99% raises PPV to about 89.20% at the same prevalence while sensitivity falls to 82.48%. Increasing healthy standard deviation to 1.15 with the original threshold lowers predicted PPV to about 4.40%.
 
 Bonus A evaluates all 10,000 random boundaries using exact Gaussian tails or conditional quadrature; separate Monte Carlo checks carry trial counts and SEs. Bonus D compares average stopping times with fixed-sample tests and reports achieved error rates and sampling uncertainty. Only A and D are selected for bonus credit.
+
+## Submission checklist
+
+- Both notebooks have saved outputs from complete runs without errors.
+- The shared library, dependencies, figures, tables, and five-page report are included.
+- The README names the track, team contributions, seed, and measured runtimes.
+- The recorded demo is linked above; confirm it is public or unlisted so the instructor can watch it.
+- Keep `tmp/`, `__pycache__/`, and notebook checkpoints out of Git.
+- Submit one complete package per team.

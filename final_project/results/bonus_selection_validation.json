@@ -18,7 +18,8 @@
   "part1_figures": 8,
   "part2_figures": 5,
   "bonus_D_regenerated": true,
-  "figure_numbers_retained_for_recorded_demo": true,
   "part2_code_unchanged": true,
-  "note": "Supersedes earlier Part I validation records that included optional extensions."
+  "note": "Supersedes earlier Part I validation records that included optional extensions.",
+  "part1_figure_numbers_contiguous": true,
+  "figure_renumbering_check": "Sequential plot and notebook display regenerated from saved Bonus D table; simulation values unchanged."
 }
