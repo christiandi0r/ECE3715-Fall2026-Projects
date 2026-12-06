@@ -1,10 +1,12 @@
 {
   "notebook": "part1.ipynb",
-  "seconds": 49.37080360999994,
+  "audit_date": "2026-12-06",
+  "baseline_commit": "f547935d249c85ff836d69e6f97163534a27e970",
+  "seconds": 47.71485975000002,
   "clean_kernel": true,
-  "code_cells": 32,
+  "code_cells": 28,
   "errors": 0,
-  "execution_method": "Fresh Python process with a new IPython/Jupyter InProcessKernel; TCP and IPC socket binding unavailable in audit environment",
+  "execution_method": "Fresh Python process with a new IPython/Jupyter InProcessKernel; external TCP kernel startup was blocked by the environment",
   "OPENBLAS_NUM_THREADS": "1",
   "OMP_NUM_THREADS": "1"
 }

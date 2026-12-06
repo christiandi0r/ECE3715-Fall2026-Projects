@@ -10,12 +10,13 @@
     "A",
     "D"
   ],
+  "optional_extensions": [],
   "seed": 791607502,
-  "seconds": 94.58460669999477,
-  "python": "3.12.14",
-  "numpy": "2.5.5",
-  "scipy": "1.18.1",
-  "matplotlib": "3.11.2",
-  "scikit_learn": "1.9.1",
+  "seconds": 46.02775490200003,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8",
+  "scikit_learn": "1.8.0",
   "monte_carlo_samples_per_class": 1000000
 }
