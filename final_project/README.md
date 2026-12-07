@@ -51,20 +51,18 @@ The notebook timers enforce the full runtime limits: **300 seconds for Part I** 
 
 ## Verification
 
-The current Part I notebook contains Steps 1-5 and Bonuses A and D only.
-All **28 Part I code cells** passed in a fresh external Jupyter kernel after
-this cleanup. The current notebook timer is **94.58 seconds**, below
-the 300-second limit. Bonus D outputs were regenerated using the continuing
-random stream after Bonus A. See `results/part1_runtime.json` and
-`results/bonus_selection_validation.json`.
+On **December 6, 2026**, both corrected notebooks were executed top to bottom in separate fresh Python processes, each with a new IPython/Jupyter InProcessKernel. All **28 Part I code cells** and **7 Part II code cells** passed without errors. This environment blocked external TCP kernel startup before notebook execution; the in-process runs used fresh kernel namespaces with no manual cell steps.
 
-Part II was independently verified on December 6 in a fresh external Jupyter
-kernel: all 7 code cells passed, with 13.44 seconds on its internal timer
-(15.92 seconds including kernel overhead). Its numerical summary reproduced
-exactly. The committed Part II runtime record is from the earlier environment
-and reports 4.95 seconds. Times depend on hardware and package versions.
-All five report pages were visually checked, and the Part II report tables
-agree with the saved numerical summary.
+| Notebook | Saved notebook timer | Full execution including kernel overhead | Limit |
+| --- | --- | --- | --- |
+| Part I, Steps 1-5 and Bonuses A/D | 47.12 s | 47.60 s | 300 s |
+| Part II | 5.20 s | 5.70 s | 900 s |
+
+These timers match the submitted notebook outputs and `results/part1_runtime.json` / `results/part2_runtime.json`. The full execution measurements are in the corresponding `part1_audit_execution.json` and `part2_audit_execution.json` files. Timings depend on hardware and package versions. This run used Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8, and scikit-learn 1.8.0.
+
+Step 2 prints a separate standard error for each false-alarm and miss-rate estimate, in addition to the overall error SE and signed differences. All 13 figures and their numerical tables were regenerated. All 16 numerical rows in the unchanged five-page report still match the saved Part II results. See `results/submission_validation.json` for the current checks. The recorded demo is linked above; it is no longer a pending item.
+
+`results/final_review_2026-12-06.json` is retained as a **historical audit of an earlier commit**. Its cell counts and runtimes describe that earlier version; the records listed above describe the current submission.
 
 ## Randomness and uncertainty
 
