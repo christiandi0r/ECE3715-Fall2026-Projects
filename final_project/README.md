@@ -25,7 +25,6 @@ The recorded team demo is linked below.
 | `part2.ipynb` | Medical-screening model, derivations, ROC, prevalence experiments, threshold tradeoffs, and variance mismatch. |
 | `finallib.py` | Shared detection, ROC, parameter-estimation, and bonus helpers, imported by both notebooks. |
 | `report.pdf` | Five-page standalone report focused on Part II, with Part I calibration results. |
-| `requirements.txt` | Dependencies for running both notebooks. |
 | `figures/` | Eight Part I figures and five Part II figures. Part I figures are numbered consecutively from 1 through 8. |
 | `results/` | Full-precision tables, summaries, figure checks, runtime records, and validation records. |
 
@@ -34,7 +33,7 @@ The recorded team demo is linked below.
 Use Python 3.12. From this folder:
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install "numpy>=1.25" "scipy>=1.11" "matplotlib>=3.8" "scikit-learn>=1.3" "jupyter>=1.0" "ipykernel>=6.0"
 jupyter notebook
 ```
 
